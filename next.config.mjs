@@ -4,7 +4,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "aws-cmr.s3.us-east-1.amazonaws.com",
+        hostname: "aws-cmr-cms.s3.eu-north-1.amazonaws.com",
         port: "",
         pathname: "/**",
       },
