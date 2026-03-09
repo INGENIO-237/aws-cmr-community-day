@@ -7,7 +7,7 @@ class CmsApiClient {
     private baseUrl: string;
 
     constructor() {
-        this.baseUrl = process.env.NEXT_PUBLIC_CMS_BASE_URL || 'http://localhost:3002';
+        this.baseUrl = process.env.NEXT_PUBLIC_CMS_BASE_URL || 'http://localhost:3000';
     }
 
     private async request<T>(

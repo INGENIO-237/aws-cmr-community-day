@@ -19,7 +19,7 @@ const Volunteers = ({ dict, volunteersData, settingsData, viewMode = "grid" }) =
             id: 1,
             name: "Volunteer Team",
             role: "Event Volunteer",
-            photoUrl: "/placeholder-volunteer.jpg",
+            photoUrl: "/en/volunteers.png",
         }
     ];
 
@@ -48,7 +48,7 @@ const Volunteers = ({ dict, volunteersData, settingsData, viewMode = "grid" }) =
                         {/* Volunteer Image */}
                         <div className="relative h-48 overflow-hidden">
                             <Image
-                                src={volunteer.photoUrl || "/placeholder-volunteer.jpg"}
+                                src={volunteer.photoUrl || "/en/volunteers.png"}
                                 alt={volunteer.name}
                                 width={200}
                                 height={192}
@@ -192,7 +192,7 @@ const Volunteers = ({ dict, volunteersData, settingsData, viewMode = "grid" }) =
                             {/* Volunteer Image */}
                             <div className="mb-6">
                                 <Image
-                                    src={selectedVolunteer.photoUrl || "/placeholder-volunteer.jpg"}
+                                    src={selectedVolunteer.photoUrl || "/en/volunteers.png"}
                                     alt={selectedVolunteer.name}
                                     width={150}
                                     height={150}

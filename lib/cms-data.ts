@@ -39,6 +39,9 @@ export async function getEventData() {
         if (!currentYear) return null;
 
         const settingsResponse = await cmsApi.getSettings(currentYear.id);
+
+        console.error(settingsResponse)
+        
         if (settingsResponse.error || !settingsResponse.data) {
             console.error('Error fetching settings:', settingsResponse.error);
             return null;
