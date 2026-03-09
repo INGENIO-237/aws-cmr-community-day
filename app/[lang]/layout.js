@@ -14,8 +14,59 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-    title: "AWS Community Day Cameroon 2025",
-    description: "Official website for AWS Community Day Cameroon 2025. Join us for talks, workshops, and networking with AWS enthusiasts.",
+    title: {
+        default: "AWS Community Day Cameroon 2025",
+        template: "%s | AWS Community Day Cameroon 2025"
+    },
+    description: "Join AWS Community Day Cameroon 2025 for inspiring talks, hands-on workshops, and networking with cloud enthusiasts. Learn from AWS experts and community leaders.",
+    keywords: ["AWS", "Amazon Web Services", "Cloud Computing", "Cameroon", "Community Day", "Tech Conference", "AWS Community", "Cloud", "DevOps", "Serverless"],
+    authors: [{ name: "AWS Community Cameroon" }],
+    creator: "AWS Community Cameroon",
+    publisher: "AWS Community Cameroon",
+    metadataBase: new URL('https://communityday.awscmr.com'),
+    alternates: {
+        canonical: '/',
+        languages: {
+            'en': '/en',
+            'fr': '/fr',
+        },
+    },
+    openGraph: {
+        type: "website",
+        locale: "en_US",
+        url: "https://communityday.awscmr.com",
+        title: "AWS Community Day Cameroon 2025",
+        description: "Join AWS Community Day Cameroon 2025 for inspiring talks, hands-on workshops, and networking with cloud enthusiasts.",
+        siteName: "AWS Community Day Cameroon 2025",
+        images: [
+            {
+                url: "/en/logo.png",
+                width: 1200,
+                height: 630,
+                alt: "AWS Community Day Cameroon 2025",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "AWS Community Day Cameroon 2025",
+        description: "Join AWS Community Day Cameroon 2025 for inspiring talks, hands-on workshops, and networking with cloud enthusiasts.",
+        images: ["/en/logo.png"],
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+        },
+    },
+    verification: {
+        google: 'your-google-verification-code',
+    },
 };
 
 // Generate static params for all locales
@@ -29,6 +80,10 @@ export default async function RootLayout({ children, params }) {
 
     return (
         <html lang={lang} suppressHydrationWarning>
+        <head>
+            <link rel="manifest" href="/manifest.json" />
+            <meta name="theme-color" content="#FF9900" />
+        </head>
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <LayoutContent lang={lang}>
             {children}
