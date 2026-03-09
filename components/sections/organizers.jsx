@@ -11,7 +11,7 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 // Grid View for Organizers
-const GridView = () => (
+const GridView = ({ displayOrganizers, openOrganizerModal }) => (
   <div className="max-w-7xl mx-auto px-6">
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
       {displayOrganizers.map((organizer, idx) => (
@@ -66,7 +66,7 @@ const GridView = () => (
 );
 
 // Slider View for Organizers
-const SliderView = () => (
+const SliderView = ({ displayOrganizers, organizers, openOrganizerModal }) => (
   <div className="md:max-w-6xl max-w-lg md:mx-auto relative">
     <Swiper
       modules={[Pagination, Navigation, Autoplay]}
@@ -196,7 +196,11 @@ const Organizers = ({
         </div>
 
         {/* Organizers Content */}
-        {viewMode === "grid" ? <GridView /> : <SliderView />}
+        {viewMode === "grid" ? (
+          <GridView displayOrganizers={displayOrganizers} openOrganizerModal={openOrganizerModal} />
+        ) : (
+          <SliderView displayOrganizers={displayOrganizers} organizers={organizers} openOrganizerModal={openOrganizerModal} />
+        )}
 
         {/* Call to Action Section */}
         {organizerLink && (
